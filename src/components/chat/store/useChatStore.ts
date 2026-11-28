@@ -32,6 +32,8 @@ interface ChatStoreActions {
   openSidebar: () => void;
   closeSidebar: () => void;
 
+  /** Databases and models, with the existing ones listed first. */
+  openPicker: () => void;
   openAddLlmPicker: () => void;
   closePicker: () => void;
 
@@ -72,6 +74,12 @@ export const useChatStore = create<ChatStoreState & ChatStoreActions>((set) => (
   openSidebar: () => set({ isSidebarOpen: true }),
   closeSidebar: () => set({ isSidebarOpen: false }),
 
+  openPicker: () =>
+    set({
+      isConnectionPickerOpen: true,
+      pickerStartsInAddLlmMode: false,
+      composerError: null,
+    }),
   openAddLlmPicker: () =>
     set({
       isConnectionPickerOpen: true,

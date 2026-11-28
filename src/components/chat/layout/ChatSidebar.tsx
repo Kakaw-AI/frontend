@@ -41,6 +41,7 @@ export function ChatSidebar({
   onDeleteAccount: () => void;
 }) {
   const openAddLlmPicker = useChatStore((s) => s.openAddLlmPicker);
+  const openPicker = useChatStore((s) => s.openPicker);
   const isSigningOut = useChatStore((s) => s.isSigningOut);
   const isSidebarOpen = useChatStore((s) => s.isSidebarOpen);
   const closeSidebar = useChatStore((s) => s.closeSidebar);
@@ -65,10 +66,18 @@ export function ChatSidebar({
       </Link>
 
       <nav className="space-y-0.5">
-        <Link href="/onboarding/database" className={navItem}>
+        {/* Your databases first; "Add database" is at the top of that list. */}
+        <button
+          type="button"
+          onClick={() => {
+            closeSidebar();
+            openPicker();
+          }}
+          className={navItem}
+        >
           <Database size={14} />
           Databases
-        </Link>
+        </button>
         <button type="button" onClick={openAddLlmPicker} className={navItem}>
           <Sparkles size={14} />
           Models
