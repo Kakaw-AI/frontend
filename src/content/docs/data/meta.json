@@ -5,7 +5,8 @@
     "postgres",
     "mongodb",
     "sqlite",
-    "schema-sync"
+    "schema-sync",
+    "improve-accuracy"
   ],
   "defaultOpen": true
 }

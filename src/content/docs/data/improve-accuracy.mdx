@@ -1,0 +1,33 @@
+---
+title: Improve accuracy
+description: Let Kakaw read your database table by table and keep notes that every answer starts from.
+---
+
+The schema says what your tables and columns are called. It doesn't say that `sts = 90` means a cancelled order, that prices are stored in cents, or which column joins two tables when no foreign key says so. **Improve accuracy** has Kakaw work this out once and keep it as notes.
+
+## Start it
+
+Open **Databases**, find the database, and choose **Improve accuracy**. Pick the model to use and press **Start**. The model you pick does the reading, with your key.
+
+It reads one table at a time and shows how many tables it has read. You can keep chatting while it runs; answers use the notes as soon as they exist. **Stop** ends the run and keeps the tables already read.
+
+## What it reads
+
+For each table, Kakaw sends your model:
+
+- the table's columns, keys and column comments
+- statistics over a random sample of up to 200 rows: how many values are empty, how many are distinct, the most common values, and the lowest and highest
+- up to 20 of the sampled rows
+- the names and columns of your other tables, and every row of small reference tables (up to 100 rows and 6 columns), such as a list of status codes
+
+The model writes what each table holds, what its columns and codes mean, rows a query should treat specially (such as test orders), and which columns hold the key of another table. Kakaw then checks each proposed join against your data and keeps it only when at least 80% of the sampled values exist in the other table.
+
+## What it costs
+
+Each table is one model call. A run stops starting new tables after 1,000,000 tokens and marks the notes as partly done; **Improve accuracy** again continues from where it stopped. The tokens appear in your usage totals.
+
+A run that reads every table can happen 3 times a day per database. Later runs only read tables whose columns or keys changed, and those don't count.
+
+## When the schema changes
+
+After a **Resync** that changed tables, the database shows that its notes are out of date. **Improve accuracy** then reads only the tables that changed.

@@ -126,6 +126,7 @@ export function ChatConnectionPicker({
               <>
                 <DatabaseSourceSection
                   databaseSources={databaseSources}
+                  llmConnections={llmConnections ?? []}
                   busySource={busySource}
                   actionError={sourceActionError}
                   onAction={(action, id) => void handleSourceAction(action, id)}

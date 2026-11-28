@@ -25,7 +25,8 @@ const sections = [
 • Database structure: table or collection names, columns or fields, keys, row counts, sample values, and the values of short text columns such as categories or statuses.
 • Uploaded SQLite files: stored whole, so queries can run on them.
 • Chats: your questions, the answers, the queries, up to 200 result rows per answer, charts and web sources.
-• Working records: the steps and queries of each answer, questions answered before with the query that worked, and token counts.`,
+• Working records: the steps and queries of each answer, questions answered before with the query that worked, and token counts.
+• Accuracy notes: when you use Improve accuracy, what your model wrote about each table (meanings, codes and joins). No rows are kept.`,
   },
   {
     title: "Logs and Backups",
@@ -35,7 +36,7 @@ The application database is backed up. Deleting something in the app removes it 
   },
   {
     title: "Who Receives Data",
-    content: `• Your model provider (for example OpenAI, Anthropic, Google or OpenRouter, or your own Ollama or LM Studio server): your question, the conversation so far, your database structure with sample values, and query results. Our servers make these calls, also to a model you run yourself. The provider's own privacy terms apply.
+    content: `• Your model provider (for example OpenAI, Anthropic, Google or OpenRouter, or your own Ollama or LM Studio server): your question, the conversation so far, your database structure with sample values, and query results. When you use Improve accuracy, also up to 20 sample rows per table and column statistics. Our servers make these calls, also to a model you run yourself. The provider's own privacy terms apply.
 • Web search: when an answer needs facts outside your database, Kakaw sends search queries to a search service we run, which passes them to public search engines.
 • Hosting and storage: Vercel serves the website and measures page speed, Cloudflare carries traffic to our servers and stores uploaded files, and Backblaze holds database backups.
 • Sign-in: Google or GitHub, whichever you choose.

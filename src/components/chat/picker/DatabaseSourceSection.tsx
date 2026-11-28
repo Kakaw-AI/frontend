@@ -4,19 +4,23 @@ import { DatabaseSourceStatusBadge } from "@/components/chat/DatabaseSourceStatu
 import { DatabaseLogo } from "@/components/onboarding/DatabaseLogo";
 import { databaseTerms } from "@/lib/database-terms";
 import type { DatabaseSource } from "@/lib/queries/database-sources";
+import type { LlmConnection } from "@/lib/queries/llm-connections";
 import { AlertCircle, LoaderCircle, Plus, RefreshCw, Trash2 } from "lucide-react";
 import Link from "next/link";
+import { ImproveAccuracy } from "./ImproveAccuracy";
 import { formatTimestamp } from "./picker-utils";
 
 export type SourceActionKind = "resync" | "delete";
 
 export function DatabaseSourceSection({
   databaseSources,
+  llmConnections,
   busySource,
   actionError,
   onAction,
 }: {
   databaseSources: DatabaseSource[] | undefined;
+  llmConnections: LlmConnection[];
   busySource: { id: string; action: SourceActionKind } | null;
   actionError: string | null;
   onAction: (action: SourceActionKind, id: string) => void;
@@ -58,6 +62,7 @@ export function DatabaseSourceSection({
                   {databaseTerms(source.provider).name} · checked {formatTimestamp(source.lastTestedAt, "recently")}
                 </p>
                 {source.lastError ? <p className="mt-1 text-xs text-secondary">{source.lastError}</p> : null}
+                <ImproveAccuracy source={source} llmConnections={llmConnections} />
               </div>
               <div className="flex gap-2">
                 {/* An uploaded SQLite file never changes, so only live databases can be re-read. */}

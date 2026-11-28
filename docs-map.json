@@ -12,6 +12,10 @@
       "docs": ["models/providers.mdx", "models/local-models.mdx"]
     },
     {
+      "paths": ["src/components/chat/picker/ImproveAccuracy.tsx", "src/lib/queries/book.ts"],
+      "docs": ["data/improve-accuracy.mdx", "privacy-and-security.mdx"]
+    },
+    {
       "paths": ["src/components/chat/composer/**"],
       "docs": ["chat/asking-questions.mdx", "chat/controls.mdx", "models/thinking.mdx"]
     },
