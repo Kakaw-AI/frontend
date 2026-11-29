@@ -15,6 +15,14 @@ Kakaw uses your own model account: you pay your provider directly, and you choos
 
 For **OpenAI**, a custom **Base URL** points the connection at any other OpenAI-compatible endpoint.
 
+### Prompt caching
+
+Every question on a database starts with the same long instructions: the rules and your schema. Providers can keep that part in a prompt cache and bill it at a fraction of the price of new input. The answer's token count shows cached tokens apart.
+
+- **OpenAI-compatible:** the provider caches on its own when it supports it.
+- **Anthropic:** Kakaw marks the instructions for caching.
+- **Google:** Kakaw creates a cache in your AI Studio account that lives for 10 minutes. The questions, checks and retries in that window read from it, and the first question after it makes a new one. Google bills a small storage fee per hour while it exists. Instructions under about 1,000 tokens, or a model without caching, are sent the normal way.
+
 ## Add a model
 
 1. Open the model picker on the new-chat screen and choose **Add a model**, or use **Models** in the sidebar.
