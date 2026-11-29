@@ -24,6 +24,15 @@ description: The sizes, timeouts and rate limits Kakaw works within.
 | Web search rounds per answer | 20 |
 | Earlier messages the model sees | The last 12, each with up to 5 result rows |
 
+## Improve accuracy
+
+| Limit | Value |
+| --- | --- |
+| Rows sampled per table | 200 |
+| New tokens per run | 1,000,000, then the notes are marked partly done |
+| Runs that read every table | 3 per database per day |
+| Notes sent with a question | About 24,000 characters |
+
 ## Rate limits
 
 | Action | Limit |

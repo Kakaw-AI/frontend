@@ -11,7 +11,7 @@ A follow-up like *"what about 2025?"* is rewritten into a complete question usin
 
 ## 2. Write the query
 
-The model writes one read-only query: a `SELECT` statement for PostgreSQL and SQLite, or an [aggregation pipeline for MongoDB](/docs/data/mongodb). It sees your schema (tables or collections, columns or fields, keys, sample values) and, when there are any, questions this database has answered correctly before together with the query that worked.
+The model writes one read-only query: a `SELECT` statement for PostgreSQL and SQLite, or an [aggregation pipeline for MongoDB](/docs/data/mongodb). It sees your schema (tables or collections, columns or fields, keys, sample values) and, when there are any, questions this database has answered correctly before together with the query that worked. If you ran [Improve accuracy](/docs/data/improve-accuracy) on the database, it also sees those notes.
 
 If the question can be read more than one way (*"best customers"* by revenue or by number of orders?), Kakaw asks which you mean instead of guessing, with the choices as buttons.
 

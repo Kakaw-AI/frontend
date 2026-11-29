@@ -22,6 +22,10 @@ For each table, Kakaw sends your model:
 
 The model writes what each table holds, what its columns and codes mean, rows a query should treat specially (such as test orders), and which columns hold the key of another table. Kakaw then checks each proposed join against your data and keeps it only when at least 80% of the sampled values exist in the other table.
 
+## How answers use the notes
+
+The notes go to the model with your schema, up to about 24,000 characters. On a large database every table gets its short description first, then column notes are added one table at a time until that room is full.
+
 ## What it costs
 
 Each table is one model call. A run stops starting new tables after 1,000,000 new tokens (input read from your provider's cache doesn't count) and marks the notes as partly done; **Improve accuracy** again continues from where it stopped. The tokens appear in your usage totals.
