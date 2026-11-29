@@ -23,6 +23,7 @@ export type ModelUsage = {
   runs: number;
   inputTokens: number;
   outputTokens: number;
+  cachedTokens: number;
   totalTokens: number;
 };
 
@@ -36,8 +37,10 @@ export type AccountUsage = {
     apiKeys: number;
   };
   tokens: {
+    /** New input only; cachedTokens is input read from the provider's cache. totalTokens is input + output. */
     inputTokens: number;
     outputTokens: number;
+    cachedTokens: number;
     totalTokens: number;
     last30Days: number;
     runs: number;

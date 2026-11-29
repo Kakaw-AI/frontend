@@ -215,6 +215,11 @@ function UsageSections({ usage }: { usage: AccountUsage }) {
               <span className="h-2 w-2 rounded-full bg-pod" aria-hidden />
               Output <span className="font-medium text-on-surface tabular-nums">{compact.format(tokens.outputTokens)}</span>
             </span>
+            {tokens.cachedTokens ? (
+              <span title="Input the provider read from its cache. Billed at a fraction of new input, so it is not in the total.">
+                Cached <span className="font-medium text-on-surface tabular-nums">{compact.format(tokens.cachedTokens)}</span>
+              </span>
+            ) : null}
           </div>
         </div>
 

@@ -192,7 +192,10 @@ export const MessageCard = memo(function MessageCard({
       >
         <span>{formatConversationTime(message.createdAt)}</span>
         {!isUser && message.status === "COMPLETED" && message.tokenUsage ? (
-          <span>· {message.tokenUsage.totalTokens.toLocaleString()} tokens</span>
+          <span>
+            · {(message.tokenUsage.totalTokens - (message.tokenUsage.cacheReadTokens ?? 0)).toLocaleString()} tokens
+            {message.tokenUsage.cacheReadTokens ? ` + ${message.tokenUsage.cacheReadTokens.toLocaleString()} cached` : null}
+          </span>
         ) : null}
         {!isUser && usedWebSearch ? (
           <span className="kk-web-badge">

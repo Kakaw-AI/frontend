@@ -24,7 +24,7 @@ The model writes what each table holds, what its columns and codes mean, rows a 
 
 ## What it costs
 
-Each table is one model call. A run stops starting new tables after 1,000,000 tokens and marks the notes as partly done; **Improve accuracy** again continues from where it stopped. The tokens appear in your usage totals.
+Each table is one model call. A run stops starting new tables after 1,000,000 new tokens (input read from your provider's cache doesn't count) and marks the notes as partly done; **Improve accuracy** again continues from where it stopped. The tokens appear in your usage totals.
 
 A run that reads every table can happen 3 times a day per database. Later runs only read tables whose columns or keys changed, and those don't count.
 

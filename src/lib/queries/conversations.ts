@@ -23,10 +23,12 @@ export type MessageArtifact = {
   createdAt: string;
 };
 
+/** inputTokens and totalTokens include cacheReadTokens, as providers report them. */
 export type TokenUsage = {
   inputTokens: number;
   outputTokens: number;
   totalTokens: number;
+  cacheReadTokens?: number;
 };
 
 export type ConversationMessage = {
